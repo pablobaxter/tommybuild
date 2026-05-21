@@ -1,0 +1,12 @@
+[versions]
+kotlinx-serialization = "1.11.0"
+tomlkt = "0.6.0"
+
+[libraries]
+kotlinx-serialization-core = { group = "org.jetbrains.kotlinx", name = "kotlinx-serialization-core", version.ref = "kotlinx-serialization" }
+kotlinx-toml-core = { group = "dev.eav.tomlkt", name = "tomlkt", version.ref = "tomlkt" }
+
+[bundles]
+kotlinx-toml = ["kotlinx-toml-core"]
+
+[plugins]

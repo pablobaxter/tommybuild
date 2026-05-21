@@ -17,3 +17,5 @@ dependencyResolutionManagement {
         gradlePluginPortal()
     }
 }
+
+include(":core")
