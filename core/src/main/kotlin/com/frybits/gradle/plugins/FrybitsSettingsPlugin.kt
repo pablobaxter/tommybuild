@@ -16,9 +16,22 @@ package com.frybits.gradle.plugins
 import org.gradle.api.Plugin
 import org.gradle.api.initialization.Settings
 
+/**
+ * Entry plugin for TommyBuild.
+ *
+ * id: com.frybits.plugin
+ */
 internal class FrybitsSettingsPlugin : Plugin<Settings> {
 
     override fun apply(target: Settings) = target.run {
+        @Suppress("UnstableApiUsage")
+        gradle.lifecycle.beforeProject {
 
+        }
+
+        @Suppress("UnstableApiUsage")
+        gradle.lifecycle.afterProject {
+
+        }
     }
 }
