@@ -11,27 +11,20 @@
  * limitations under the License.
  */
 
-package com.frybits.tommybuild.core
-
-import kotlinx.serialization.DeserializationStrategy
+package com.frybits.tommybuild.gradle.plugins
 
 /**
- * Configures the projects with the given build file
+ * Defines the structure of the basic build.toml file
  */
-public interface Configurer<out T: BuildFile> {
+public interface BuildFile {
 
     /**
-     * The type this configurer should deserialize the build file to.
+     * Plugins to be applied to the Gradle build
      */
-    public val serializer: DeserializationStrategy<T>
+    public val plugins: List<String>
 
     /**
-     * Applies plugins required based on build file
+     * Dependencies to be applied to the Gradle build
      */
-    public fun applyPlugins(buildFile: @UnsafeVariance T)
-
-    /**
-     * Configures the current project based on the provided build file
-     */
-    public fun configureBuild(buildFile: @UnsafeVariance T)
+    public val dependencies: Map<String, List<Dependency>>
 }

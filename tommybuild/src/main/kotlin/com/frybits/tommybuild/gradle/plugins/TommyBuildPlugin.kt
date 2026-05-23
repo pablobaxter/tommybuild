@@ -13,47 +13,50 @@
 
 package com.frybits.tommybuild.gradle.plugins
 
-import com.frybits.tommybuild.core.BuildFile
-import com.frybits.tommybuild.core.extensions.TommyBuildExtension
 import dev.eav.tomlkt.Toml
-import dev.eav.tomlkt.decodeFromString
 import kotlinx.serialization.InternalSerializationApi
-import kotlinx.serialization.modules.EmptySerializersModule
-import kotlinx.serialization.serializer
+import kotlinx.serialization.decodeFromString
 import org.gradle.api.Plugin
 import org.gradle.api.initialization.Settings
-import org.gradle.kotlin.dsl.create
+
+internal val toml = Toml { ignoreUnknownKeys = true }
 
 /**
  * Entry plugin for TommyBuild.
  *
- * id: com.frybits.plugin
+ * id: com.frybits.tommybuild
  */
-internal class TommyBuildPlugin : Plugin<Settings> {
+public class TommyBuildPlugin : Plugin<Settings> {
 
     @OptIn(InternalSerializationApi::class)
     override fun apply(target: Settings): Unit = target.run {
-        println("Blah")
-        val tommyBuild = extensions.create<TommyBuildExtension>("tommyBuild")
+        @Suppress("UnstableApiUsage")
+        gradle.lifecycle.beforeProject { project ->
+            with(project) {
+                val buildFileContents = providers.fileContents(layout.projectDirectory.file("build.toml")).asText
 
-        gradle.settingsEvaluated {
+                val buildFile = buildFileContents.map { toml.decodeFromString<BuildFileImpl>(it) }.orNull ?: return@with
 
-            val results = tommyBuild.registeredConfigurers.getOrElse(emptyList())
+                buildFile.plugins.forEach {
+                    val tommyBuildPlugin = (plugins.apply(it) as? TommyBuildProjectPlugin<out BuildFile>) ?: return@forEach
 
-            @Suppress("UnstableApiUsage")
-            gradle.lifecycle.beforeProject {
-                results.forEach { result ->
-                    val buildFile = it.providers.fileContents(it.layout.projectDirectory.file("build.toml"))
-                        .asText
-                        .map { Toml { ignoreUnknownKeys = true }.decodeFromString(result.serializer, it) }.orNull ?: return@forEach
-
-                    result.applyPlugins(buildFile)
+                    tommyBuildPlugin.beforeProject(buildFileContents)
                 }
             }
+        }
 
-            @Suppress("UnstableApiUsage")
-            gradle.lifecycle.afterProject {
+        @Suppress("UnstableApiUsage")
+        gradle.lifecycle.afterProject { project ->
+            with(project) {
+                val buildFileContents = providers.fileContents(layout.projectDirectory.file("build.toml")).asText
 
+                val buildFile = buildFileContents.map { toml.decodeFromString<BuildFileImpl>(it) }.orNull ?: return@with
+
+                buildFile.plugins.forEach {
+                    val tommyBuildPlugin = (plugins.getPlugin(it) as? TommyBuildProjectPlugin<out BuildFile>) ?: return@forEach
+
+                    tommyBuildPlugin.afterProject(buildFileContents)
+                }
             }
         }
     }

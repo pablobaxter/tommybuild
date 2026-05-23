@@ -11,7 +11,7 @@
  * limitations under the License.
  */
 
-package com.frybits.tommybuild.core
+package com.frybits.tommybuild.gradle.plugins
 
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable

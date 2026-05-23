@@ -11,31 +11,12 @@
  * limitations under the License.
  */
 
-plugins {
-    kotlin("jvm")
-    `java-gradle-plugin`
-    `jvm-test-suite`
-    kotlin("plugin.serialization")
-    id("com.vanniktech.maven.publish")
-}
+package com.frybits.tommybuild.gradle.plugins
 
-testing {
-    @Suppress("UnstableApiUsage", "unused")
-    suites {
-        val test by getting(JvmTestSuite::class) {
-            useKotlinTest()
-        }
-    }
-}
+import kotlinx.serialization.Serializable
 
-dependencies {
-    compileOnly(gradleApi())
-    compileOnly(gradleKotlinDsl())
-
-    implementation(libs.kotlinx.serialization.core)
-    implementation(libs.bundles.kotlinx.toml)
-}
-
-kotlin {
-    explicitApi()
-}
+@Serializable
+internal data class BuildFileImpl(
+    override val plugins: List<String> = emptyList(),
+    override val dependencies: Map<String, List<Dependency>> = emptyMap(),
+): BuildFile

@@ -16,6 +16,7 @@ plugins {
     `java-gradle-plugin`
     `jvm-test-suite`
     id("com.vanniktech.maven.publish")
+    kotlin("plugin.serialization")
 }
 
 testing {
@@ -50,8 +51,6 @@ gradlePlugin {
 dependencies {
     compileOnly(gradleApi())
     compileOnly(gradleKotlinDsl())
-
-    implementation(project(":core"))
 
     implementation(libs.kotlinx.serialization.core)
     implementation(libs.bundles.kotlinx.toml)
