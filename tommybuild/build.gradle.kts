@@ -52,6 +52,8 @@ dependencies {
     compileOnly(gradleApi())
     compileOnly(gradleKotlinDsl())
 
+    implementation(project(":core"))
+
     implementation(libs.kotlinx.serialization.core)
     implementation(libs.bundles.kotlinx.toml)
 }

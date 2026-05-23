@@ -11,20 +11,31 @@
  * limitations under the License.
  */
 
-package com.frybits.tommybuild.gradle.plugins
+plugins {
+    kotlin("jvm")
+    `java-gradle-plugin`
+    `jvm-test-suite`
+    kotlin("plugin.serialization")
+    id("com.vanniktech.maven.publish")
+}
 
-/**
- * Defines the structure of the basic build.toml file
- */
-public interface BuildFile {
+testing {
+    @Suppress("UnstableApiUsage", "unused")
+    suites {
+        val test by getting(JvmTestSuite::class) {
+            useKotlinTest()
+        }
+    }
+}
 
-    /**
-     * Plugins to be applied to the Gradle build
-     */
-    public val plugins: List<String>
+dependencies {
+    compileOnly(gradleApi())
+    compileOnly(gradleKotlinDsl())
 
-    /**
-     * Dependencies to be applied to the Gradle build
-     */
-    public val dependencies: Map<String, List<Dependency>>
+    implementation(libs.kotlinx.serialization.core)
+    implementation(libs.bundles.kotlinx.toml)
+}
+
+kotlin {
+    explicitApi()
 }

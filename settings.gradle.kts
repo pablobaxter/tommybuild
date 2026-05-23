@@ -39,3 +39,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "com.frybits.tommybuild"
 include(":tommybuild")
+include(":core")

@@ -11,12 +11,20 @@
  * limitations under the License.
  */
 
-package com.frybits.tommybuild.gradle.plugins
+package com.frybits.tommybuild.core
 
-import kotlinx.serialization.Serializable
+/**
+ * Defines the structure of the basic build.toml file
+ */
+public interface BuildFile {
 
-@Serializable
-internal data class BuildFileImpl(
-    override val plugins: List<String> = emptyList(),
-    override val dependencies: Map<String, List<Dependency>> = emptyMap(),
-): BuildFile
+    /**
+     * Plugins to be applied to the Gradle build
+     */
+    public val plugins: List<String>
+
+    /**
+     * Dependencies to be applied to the Gradle build
+     */
+    public val dependencies: Map<String, List<Dependency>>
+}

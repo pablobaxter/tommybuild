@@ -13,6 +13,8 @@
 
 package com.frybits.tommybuild.gradle.plugins
 
+import com.frybits.tommybuild.core.BasicBuildFile
+import com.frybits.tommybuild.core.BuildFile
 import dev.eav.tomlkt.Toml
 import kotlinx.serialization.InternalSerializationApi
 import kotlinx.serialization.decodeFromString
@@ -34,8 +36,7 @@ public class TommyBuildPlugin : Plugin<Settings> {
         gradle.lifecycle.beforeProject { project ->
             with(project) {
                 val buildFileContents = providers.fileContents(layout.projectDirectory.file("build.toml")).asText
-
-                val buildFile = buildFileContents.map { toml.decodeFromString<BuildFileImpl>(it) }.orNull ?: return@with
+                val buildFile = buildFileContents.map { toml.decodeFromString<BasicBuildFile>(it) }.orNull ?: return@with
 
                 buildFile.plugins.forEach {
                     val tommyBuildPlugin = (plugins.apply(it) as? TommyBuildProjectPlugin<out BuildFile>) ?: return@forEach
@@ -49,8 +50,7 @@ public class TommyBuildPlugin : Plugin<Settings> {
         gradle.lifecycle.afterProject { project ->
             with(project) {
                 val buildFileContents = providers.fileContents(layout.projectDirectory.file("build.toml")).asText
-
-                val buildFile = buildFileContents.map { toml.decodeFromString<BuildFileImpl>(it) }.orNull ?: return@with
+                val buildFile = buildFileContents.map { toml.decodeFromString<BasicBuildFile>(it) }.orNull ?: return@with
 
                 buildFile.plugins.forEach {
                     val tommyBuildPlugin = (plugins.getPlugin(it) as? TommyBuildProjectPlugin<out BuildFile>) ?: return@forEach

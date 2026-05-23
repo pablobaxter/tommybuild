@@ -13,6 +13,7 @@
 
 package com.frybits.tommybuild.gradle.plugins
 
+import com.frybits.tommybuild.core.BuildFile
 import kotlinx.serialization.InternalSerializationApi
 import kotlinx.serialization.serializer
 import org.gradle.api.Plugin
